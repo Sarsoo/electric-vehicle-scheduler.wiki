@@ -41,6 +41,11 @@ Make changes to a user, currently just changing password. To change a users pass
 Create a new user, send the below,
 
 `{
-"username": <user's current password>,
-"password": <new password>
+"username": <desired username>,
+"password": <password>
 }`
+
+
+### DELETE (admin required)
+
+Delete a user
