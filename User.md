@@ -1,7 +1,4 @@
-User
-========
-
-/api/user
+# /api/user
 
 The user endpoint is for information regarding users, see the below HTTP methods for the different available actions. Each request by default uses the provided authentication credentials in order to determine which user to operate on, this can be overriden if the provided credentials are for an admin account. In this case an arbitrary username can be sepcified as a query string, for example /api/user?username=sarsoo would instead manipulate the sarsoo user.
 
