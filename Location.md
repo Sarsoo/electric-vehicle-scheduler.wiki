@@ -35,6 +35,18 @@ Create a new location, no request body required
 
 Delete a location
 
+# /api/location/\<location-id>/queue
+
+For adding and removing users from the queue at a location
+
+### PUT
+
+Add current user to queue
+
+### DELETE
+
+Remove current user from queue
+
 # /api/location/\<location-id>/charger
 
 ### GET
@@ -113,7 +125,9 @@ Currently no changes can be made of a session
 
 ### PUT (admin required)
 
-Create a new session 
+Create a new session, the username for the session can be specified in the JSON body of the request,
+
+`{"username": <username>}`
 
 ### DELETE (admin required)
 
