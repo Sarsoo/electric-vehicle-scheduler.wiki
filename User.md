@@ -1,0 +1,46 @@
+User
+========
+
+/api/user
+
+The user endpoint is for information regarding users, see the below HTTP methods for the different available actions. Each request by default uses the provided authentication credentials in order to determine which user to operate on, this can be overriden if the provided credentials are for an admin account. In this case an arbitrary username can be sepcified as a query string, for example /api/user?username=sarsoo would instead manipulate the sarsoo user.
+
+All methods except GET require a user to be admin
+
+### GET
+
+The get method returns information about a user,
+
+`{
+    "status": "ok",
+    "user": {
+        "state": "inactive",
+        "type": "user",
+        "username": "sarsoo"
+    }
+}`
+
+Here state refers to the users charging state and can be one of,
+* inactive
+* in_queue
+* assigned
+* connected_charging
+* connected_full
+
+### POST (admin required)
+
+Make changes to a user, currently just changing password. To change a users password send a post request to /api/user with the following json body
+
+`{
+"current_password": <user's current password>,
+"password": <new password>
+}`
+
+### PUT (admin required)
+
+Create a new user, send the below,
+
+`{
+"username": <user's current password>,
+"password": <new password>
+}`
