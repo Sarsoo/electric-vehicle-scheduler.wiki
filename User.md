@@ -24,16 +24,22 @@ Here state refers to the users charging state and can be one of,
 * connected_charging
 * connected_full
 
-### POST (admin required)
+### PUT (admin required)
 
-Make changes to a user, currently just changing password. To change a users password send a post request to /api/user with the following json body
+Make changes to a user. To change a users password send a put request to /api/user with the following json body
 
 `{
 "current_password": <user's current password>,
 "password": <new password>
 }`
 
-### PUT (admin required)
+To change a users notification token send a put request to /api/user include the following json
+
+`{
+"notification_token": <notification_token>
+}`
+
+### POST (admin required)
 
 Create a new user, send the below,
 
