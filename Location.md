@@ -23,11 +23,11 @@ The get method returns information about a location,
 
 It also provides information about registered chargers if available
 
-### POST (admin required)
+### PUT (admin required)
 
 Currently no available changes for a location
 
-### PUT (admin required)
+### POST (admin required)
 
 Create a new location, no request body required
 
@@ -39,7 +39,7 @@ Delete a location
 
 For adding and removing users from the queue at a location
 
-### PUT
+### POST
 
 Add current user to queue
 
@@ -71,9 +71,9 @@ Get information about a particular charger, charger-id, at a location, eg
 
 active_session is null if free, this can also be seen from the state of 'available'. If the charger is being used, the active_session is the integer session id of the currently active session
 
-### POST (admin required)
+### PUT (admin required)
 
-The POST methods allows the state of a charger to be altered, the intention of this being the arduino can update the backend with the state of the charger as sessions start and end.
+The PUT methods allows the state of a charger to be altered, the intention of this being the arduino can update the backend with the state of the charger as sessions start and end.
 This is done by providing the new state in the JSON body of the request,
 
 `{"state": <new-state>}`
@@ -84,7 +84,7 @@ Which can be one of,
 * full
 * available
 
-### PUT (admin required)
+### POST (admin required)
 
 Create a new charger
 
@@ -119,11 +119,11 @@ Get information about the current active session. If there is a session running 
 
 If there is no session then a 404 code will be returned.
 
-### POST (admin required)
+### PUT (admin required)
 
 Currently no changes can be made of a session
 
-### PUT (admin required)
+### POST (admin required)
 
 Create a new session, the username for the session can be specified in the JSON body of the request,
 
